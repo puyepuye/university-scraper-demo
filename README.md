@@ -1,6 +1,6 @@
 # University Scraper Demo (Flask MVP)
 
-Small Flask MVP for a research-assistant style university data collection demo.
+Small Flask MVP proposal for RA position under Dr. Elizabeth Buckner; a university data collection demo.
 
 ## What It Does (2 Use cases)
 
