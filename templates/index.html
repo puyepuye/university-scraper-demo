@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Home | University Scraper Demo{% endblock %}
+
+{% block content %}
+<section class="cards">
+  <article class="card">
+    <h2>1) University Website Scraper</h2>
+    <p>Extract basic structured data from a university landing page.</p>
+    <form method="post" action="{{ url_for('scrape_university') }}">
+      <label for="website_url">University page URL</label>
+      <input
+        id="website_url"
+        name="website_url"
+        type="url"
+        placeholder="https://www.stanford.edu"
+        required
+      >
+      <button type="submit">Scrape Website</button>
+    </form>
+  </article>
+
+  <article class="card">
+    <h2>2) University Rankings Scraper</h2>
+    <p>Match a university with fuzzy search, then try 3 ranking sources.</p>
+    <form method="post" action="{{ url_for('rankings') }}">
+      <label for="university_name">University name</label>
+      <input
+        id="university_name"
+        name="university_name"
+        type="text"
+        placeholder="University of Oxford"
+        required
+      >
+      <button type="submit">Find Rankings</button>
+    </form>
+  </article>
+</section>
+{% endblock %}

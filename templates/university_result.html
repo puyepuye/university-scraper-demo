@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Website Result | University Scraper Demo{% endblock %}
+
+{% block content %}
+<article class="card">
+  <h2>University Website Result</h2>
+  <p><strong>URL:</strong> {{ website_url }}</p>
+
+  {% if error %}
+    <p class="message error">{{ error }}</p>
+  {% else %}
+    <div class="result-block">
+      <h3>Page Title</h3>
+      <p>{{ result.title }}</p>
+    </div>
+
+    <div class="result-block">
+      <h3>Meta Description</h3>
+      <p>{{ result.meta_description }}</p>
+    </div>
+
+    <div class="result-block">
+      <h3>First H1</h3>
+      <p>{{ result.first_h1 }}</p>
+    </div>
+
+    <div class="result-block">
+      <h3>H2 Headings (up to 5)</h3>
+      {% if result.h2_headings %}
+        <ul>
+          {% for heading in result.h2_headings %}
+            <li>{{ heading }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>Not found</p>
+      {% endif %}
+    </div>
+
+    <div class="result-block">
+      <h3>Useful Links (up to 8)</h3>
+      {% if result.relevant_links %}
+        <ul>
+          {% for link in result.relevant_links %}
+            <li><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.text }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>Not found</p>
+      {% endif %}
+    </div>
+
+    <div class="result-block">
+      <h3>Visible Text Preview</h3>
+      <p>{{ result.visible_text_preview }}</p>
+    </div>
+  {% endif %}
+
+  <p><a class="link-button" href="{{ url_for('index') }}">Back to Home</a></p>
+</article>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Rankings Result | University Scraper Demo{% endblock %}
+
+{% block content %}
+<article class="card">
+  <h2>University Rankings Result</h2>
+  {% if input_name %}
+    <p><strong>Your input:</strong> {{ input_name }}</p>
+  {% endif %}
+  {% if matched_name %}
+    <p><strong>Matched university:</strong> {{ matched_name }}{% if score is not none %} (confidence: {{ score }}){% endif %}</p>
+  {% endif %}
+
+  {% if error %}
+    <p class="message error">{{ error }}</p>
+  {% else %}
+    <table>
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Ranking</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.source }}</td>
+            <td>{{ row.ranking }}</td>
+            <td>{{ row.notes }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <p>
+      <a class="link-button" href="{{ url_for('download_rankings') }}">Download CSV</a>
+    </p>
+  {% endif %}
+
+  <p><a class="link-button" href="{{ url_for('index') }}">Back to Home</a></p>
+</article>
+{% endblock %}
